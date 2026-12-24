@@ -152,7 +152,7 @@ python -m benchmarks.run_benchmarks --save-baseline baseline.json
 python -m benchmarks.run_benchmarks --baseline baseline.json
 ```
 
-Sample comparison report:
+Illustrative comparison report format (example values, not measured output):
 
 ```text
 ===================================================================================================================

@@ -15,6 +15,8 @@ EventKind = Literal["ORDER_SUBMITTED", "ORDER_CANCELLED"]
 
 @dataclass(frozen=True, slots=True)
 class EngineEvent:
+    """Validated, immutable record of an accepted engine command."""
+
     sequence: int
     kind: EventKind
     order_id: OrderId
@@ -170,6 +172,7 @@ class EventLog:
 
 
 def read_events(path: str | Path) -> tuple[EngineEvent, ...]:
+    """Read and validate a JSON Lines event log with contiguous sequence numbers."""
     events: list[EngineEvent] = []
     with Path(path).open("r", encoding="utf-8") as stream:
         for line_no, line in enumerate(stream, 1):

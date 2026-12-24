@@ -15,12 +15,15 @@ class ReplayError(RuntimeError):
 
 @dataclass(frozen=True, slots=True)
 class ReplayResult:
+    """Outcome of replaying recorded commands into a fresh matching engine."""
+
     matching_engine: MatchingEngine
     trades: tuple[Trade, ...]
     events_replayed: int
 
 
 def replay_events(events: Iterable[EngineEvent]) -> ReplayResult:
+    """Replay an ordered iterable of EngineEvent commands into a fresh engine."""
     engine = MatchingEngine()
     trades: list[Trade] = []
     expected = 1
@@ -59,5 +62,6 @@ def replay_events(events: Iterable[EngineEvent]) -> ReplayResult:
 
 
 def replay_event_log(source: EventLog | str | Path) -> ReplayResult:
+    """Replay all commands from an EventLog instance or JSON Lines file path."""
     events = source.events if isinstance(source, EventLog) else read_events(source)
     return replay_events(events)
