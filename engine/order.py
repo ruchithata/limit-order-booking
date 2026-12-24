@@ -79,7 +79,9 @@ class Order:
     def cancel(self) -> None:
         """Mark the order as cancelled.
 
-        Order-book/index integration and cancellation policy are implemented later.
+        For resting orders, prefer ``OrderBook.cancel_order()`` or
+        ``MatchingEngine.cancel_order()`` so the active index and price-level
+        aggregate quantity remain consistent.
         """
         self.is_cancelled = True
 

@@ -14,7 +14,11 @@ from engine.types import OrderType, Side
 
 @dataclass(frozen=True, slots=True)
 class OrderSnapshot:
-    """Serializable snapshot of a single resting limit order in the book."""
+    """Serializable snapshot of a single resting limit order in the book.
+
+    If ``remaining_quantity`` is omitted (sentinel ``-1``), it defaults to
+    ``quantity``.
+    """
 
     order_id: OrderId
     side: Side

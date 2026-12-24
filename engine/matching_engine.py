@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from engine.order import Order, OrderId, Trade
 from engine.order_book import LevelSnapshot, OrderBook, OrderBookSnapshot
 from engine.types import OrderType, Side
+
+if TYPE_CHECKING:
+    from engine.snapshot import EngineSnapshot
 
 
 class MatchingEngine:
@@ -129,13 +133,13 @@ class MatchingEngine:
     get_bids = bids
     get_asks = asks
 
-    def create_snapshot(self, last_sequence: int = 0):
+    def create_snapshot(self, last_sequence: int = 0) -> EngineSnapshot:
         """Create a full state snapshot of this engine."""
         from engine.snapshot import EngineSnapshot
 
         return EngineSnapshot.from_engine(self, last_sequence=last_sequence)
 
-    def save_snapshot(self, path: str | Path, last_sequence: int = 0):
+    def save_snapshot(self, path: str | Path, last_sequence: int = 0) -> Path:
         """Save a full state snapshot of this engine to disk."""
         from engine.persistence import save_snapshot
 
